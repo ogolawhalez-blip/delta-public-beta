@@ -34,7 +34,8 @@ export function parseTreasury(xml: string) {
     const field = (name:string) => m[1].match(new RegExp("<d:"+name+"(?:\\s[^>]*)?>([^<]+)</d:"+name+">"))?.[1]
     const date = field("NEW_DATE")?.slice(0,10)
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Invalid date")
-    return {date, year2:Number(field("BC_2YEAR")), year10:Number(field("BC_10YEAR"))}
+    const year2 = field("BC_2YEAR"), year10 = field("BC_10YEAR")
+    return {date, year2: year2 === undefined ? NaN : Number(year2), year10: year10 === undefined ? NaN : Number(year10)}
   }).filter(r=>Number.isFinite(r.year2) && Number.isFinite(r.year10))
   if (!rows.length) throw new Error("No observations")
   return rows.sort((a,b)=>a.date.localeCompare(b.date)).at(-1)!
@@ -53,6 +54,6 @@ export async function getEtf(symbol: "SPY" | "QQQ") {
     headers:{"APCA-API-KEY-ID":key,"APCA-API-SECRET-KEY":secret},cache:"no-store",signal:AbortSignal.timeout(8000)})
   if (!r.ok) throw new Error("ETF feed unavailable")
   const q = (await r.json()).quotes?.[symbol]
-  if (!q?.t) throw new Error("Quote unavailable")
+  if (!q?.t || !Number.isFinite(Date.parse(q.t)) || Date.now() - Date.parse(q.t) > 900000 || Date.parse(q.t) > Date.now() + 60000) throw new Error("Quote unavailable or stale")
   return {symbol,bid:positive(q.bp),ask:positive(q.ap),timestamp:q.t,source:"Alpaca IEX",kind:"venue-quote"}
 }
