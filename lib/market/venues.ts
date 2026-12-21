@@ -14,8 +14,11 @@ export function parseMarket(pair: Pair, ticker: any, depth: any) {
   if (!t || !book || !Array.isArray(book.asks) || !Array.isArray(book.bids)) throw new Error("Pair unavailable")
   const levels = (rows: unknown[][]) => rows.slice(0, 10).map(r => ({price:positive(r[0]), size:positive(r[1]), timestamp:positive(r[2])}))
   const asks = levels(book.asks), bids = levels(book.bids)
-  const ask = positive(t.a?.[0]), bid = positive(t.b?.[0]), last = positive(t.c?.[0])
-  if (!asks.length || !bids.length || bid > ask) throw new Error("Invalid market")
+  const last = positive(t.c?.[0])
+  if (positive(t.b?.[0]) > positive(t.a?.[0])) throw new Error("Crossed ticker")
+  if (asks.some((r,i)=>i>0 && r.price <= asks[i-1].price) || bids.some((r,i)=>i>0 && r.price >= bids[i-1].price)) throw new Error("Unsorted depth")
+  const ask = asks[0]?.price, bid = bids[0]?.price
+  if (!asks.length || !bids.length || bid >= ask) throw new Error("Invalid market")
   return {pair, ask, bid, last, asks, bids, venue:"Kraken", source:"https://api.kraken.com/0/public", kind:"venue-spot", retrievedAt:new Date().toISOString()}
 }
 export async function getMarket(pair: Pair) {

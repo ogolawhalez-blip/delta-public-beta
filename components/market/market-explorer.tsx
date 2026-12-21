@@ -44,7 +44,7 @@ export function MarketExplorer() {
           {Object.keys(pairs).map(p=><option key={p}>{p}</option>)}
         </select>
       </label>
-      {quote ? <>
+      {quote && quote.pair===pair ? <>
         <p>Last {quote.last} · Bid {quote.bid} · Ask {quote.ask}</p>
         <p className="text-xs text-zinc-400">Kraken snapshot retrieved {quote.retrievedAt}</p>
         <div className="grid grid-cols-2 gap-4 font-mono text-sm">
@@ -59,7 +59,7 @@ export function MarketExplorer() {
     </div>
     <div><label>ETF{" "}<select value={symbol} className="bg-zinc-800 rounded p-2" onChange={e=>setSymbol(e.target.value as "SPY"|"QQQ")}>
       <option>SPY</option><option>QQQ</option></select></label>
-      {etf ? <p>IEX bid {etf.bid} · ask {etf.ask} · {etf.timestamp}</p> : <p>{unavailable}</p>}
+      {etf && etf.symbol===symbol ? <p>IEX bid {etf.bid} · ask {etf.ask} · {etf.timestamp}</p> : <p>{unavailable}</p>}
     </div>
     <p className="text-xs text-zinc-400">Venue-specific snapshots. Quotes can change before execution. ETF quotes require configured market-data credentials.</p>
     <p className="text-xs text-zinc-400">PTN, PRN and WHZ have no verified public market quotes. Chain records and market prices require separate validation.</p>

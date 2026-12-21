@@ -18,3 +18,14 @@ test("parse Treasury yields", ()=>{
   assert.deepEqual(parseTreasury(xml),{date:"2026-12-18",year2:4.81,year10:4.98})
   assert.throws(()=>parseTreasury("<!DOCTYPE x>"))
 })
+
+test("bid and ask follow the same depth snapshot, including when the ticker differs",()=>{
+  const ticker={result:{XXBTZUSD:{a:["12"],b:["9"],c:["10"]}}}
+  const book={asks:[["11","1",123]],bids:[["10","2",123]]}
+  const parse=()=>parseMarket("BTC/USD",ticker,{result:{XXBTZUSD:book}})
+  assert.deepEqual([parse().bid,parse().ask],[10,11])
+  book.bids.push(["10.5","1",123])
+  assert.throws(parse)
+  book.bids=[["12","1",123]]
+  assert.throws(parse)
+})
