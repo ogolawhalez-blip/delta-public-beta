@@ -1,48 +1,31 @@
-export default function TradingPage() {
-  return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="border-b border-zinc-800 px-6 py-4 flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Trading Dashboard</h1>
-        <div className="text-xs text-zinc-400">R0 • Read-only shell</div>
-      </div>
+import { ECB_URL, getReferences } from "@/lib/market/ecb"
 
-      <div className="relative p-6">
-        {/* Watermark / licensing stamp (always visible) */}
-        <div className="pointer-events-none absolute right-6 top-6 rounded-md border border-zinc-700 bg-black/40 px-3 py-2 text-xs text-zinc-200">
-          DeltaAlpha-Trade-Pro
-        </div>
-
-        <div className="grid gap-4 lg:grid-cols-12">
-          <div className="lg:col-span-8 rounded-xl border border-zinc-800 bg-zinc-950/60 p-5 min-h-[480px]">
-            <p className="text-sm text-zinc-400">Chart / Market View</p>
-            <div className="mt-4 h-[400px] rounded-lg border border-dashed border-zinc-700 flex items-center justify-center text-zinc-500">
-              Chart component placeholder
-            </div>
-          </div>
-
-          <div className="lg:col-span-4 grid gap-4">
-            <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-5">
-              <p className="text-sm text-zinc-400">Watchlist</p>
-              <ul className="mt-3 text-sm text-zinc-200 space-y-2">
-                <li>BTC-USD</li>
-                <li>ETH-USD</li>
-                <li>SPY</li>
-                <li>EURUSD</li>
-              </ul>
-              <p className="mt-3 text-xs text-zinc-500">
-                Public assets are abstracted. Execution routes via Gov + Legal gates.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-5">
-              <p className="text-sm text-zinc-400">Order Ticket</p>
-              <div className="mt-4 text-zinc-500 text-sm">
-                Disabled in R0. Upgrade verification + tier to enable governed execution.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+export const dynamic = "force-dynamic"
+export default async function TradingPage() {
+  const rows = await getReferences().catch(() => null)
+  const recent = rows?.slice(-30)
+  const last = recent?.[recent.length - 1]
+  const low = recent ? Math.min(...recent.map(r => r.usdPerEur)) : 0
+  const high = recent ? Math.max(...recent.map(r => r.usdPerEur)) : 0
+  const points = recent?.map((r, i) => `${i * 600 / Math.max(1, recent.length - 1)},${180 - 160 * (r.usdPerEur - low) / (high - low || 1)}`).join(" ")
+  return <main className="min-h-screen bg-zinc-950 text-white p-6 space-y-6">
+    <header><h1 className="text-2xl font-semibold">DeltaAlpha-Trade-Pro</h1>
+      <p className="text-zinc-400">Market reference dashboard</p></header>
+    <section className="rounded-xl border border-zinc-700 bg-zinc-900/70 p-5">
+      <h2 className="text-lg font-medium">EUR/USD daily reference</h2>
+      {last && recent ? <>
+        <p className="text-2xl font-mono">{last.usdPerEur} USD per EUR</p>
+        <p className="text-sm text-zinc-400">Observation date {last.date} · Daily reference rates</p>
+        <svg viewBox="0 0 600 200" role="img" aria-label="Recent EUR/USD reference rates" className="w-full mt-4">
+          <polyline points={points} fill="none" stroke="#34d399" strokeWidth="3" />
+        </svg>
+        <p className="text-xs text-zinc-400">Range {low}–{high} · Last {recent.length} observations</p>
+      </> : <p role="status" className="text-amber-300">Publisher data unavailable. Please try again later.</p>}
+      <a className="underline text-sm" href={ECB_URL}>European Central Bank source</a>
+    </section>
+    <section className="rounded-xl border border-zinc-700 p-5">
+      <h2 className="font-medium">Order entry</h2>
+      <p className="text-sm text-zinc-400">Execution is disabled. Reference rates are informational and unsuitable for executing trades.</p>
+    </section>
+  </main>
 }
