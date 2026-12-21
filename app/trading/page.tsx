@@ -1,3 +1,4 @@
+import { MarketExplorer } from "@/components/market/market-explorer"
 import { ECB_URL, getReferences } from "@/lib/market/ecb"
 
 export const dynamic = "force-dynamic"
@@ -23,6 +24,7 @@ export default async function TradingPage() {
       </> : <p role="status" className="text-amber-300">Publisher data unavailable. Please try again later.</p>}
       <a className="underline text-sm" href={ECB_URL}>European Central Bank source</a>
     </section>
+    <MarketExplorer />
     <section className="rounded-xl border border-zinc-700 p-5">
       <h2 className="font-medium">Order entry</h2>
       <p className="text-sm text-zinc-400">Execution is disabled. Reference rates are informational and unsuitable for executing trades.</p>
