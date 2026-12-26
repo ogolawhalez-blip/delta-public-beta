@@ -13,7 +13,8 @@ function LoginForm() {
   const [busy, setBusy] = useState(false);
   const router = useRouter();
   const sp = useSearchParams();
-  const next = sp.get("next") || "/dashboard";
+  const target = sp.get("next");
+  const next = target && ["/dashboard","/account","/trading"].includes(target) ? target : "/dashboard";
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -85,7 +86,7 @@ function LoginForm() {
         </button>
 
         <div className="text-xs text-zinc-500 flex justify-between">
-          <span>Demo mode accepts any email + password.</span>
+          <span>Only approved, verified accounts may sign in.</span>
           <Link className="underline hover:text-zinc-200" href="/">
             Public
           </Link>

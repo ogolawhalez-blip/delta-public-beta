@@ -106,7 +106,7 @@ export function Navigation() {
                 </Link>
               ))}
               <p className="px-3 pt-2 text-xs leading-relaxed text-muted-foreground">
-                Private founder and internal routes are not exposed on the public deployment.
+                Private operational routes are unavailable on the public site.
               </p>
             </div>
           </div>

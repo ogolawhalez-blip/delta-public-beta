@@ -1,13 +1,8 @@
-import { ok, err, demoMode } from "../_util";
-
-export async function POST() {
-  // Demo mode does nothing; access cookie is short-lived.
-  if (demoMode()) return ok({ ok: true, mode: "demo" });
-
-  const api = process.env.NEXT_PUBLIC_API_URL;
-  if (!api) return err("NEXT_PUBLIC_API_URL not set", 500);
-
-  const res = await fetch(`${api}/auth/refresh`, { method: "POST", credentials: "include" });
-  const data = await res.json().catch(() => ({}));
-  return ok(data, res.status);
+import { authCall, publicOrigin, safeSession } from "@/lib/auth/member-session";
+import { acceptTokens, clearSession, failed, reply, sessionTokens, unavailable } from "../_util";
+export async function POST(req:Request){
+ if(!publicOrigin(req))return reply({detail:"Invalid request origin."},403);
+ const {refresh}=await sessionTokens();if(!safeSession(refresh,true))return failed(401);
+ const result=await authCall("/auth/refresh",{refresh_token:refresh});if(result.status!==200){await clearSession();return failed(result.status);}
+ const member=await acceptTokens(result.data);if(!member){await clearSession();return unavailable();}return reply({authenticated:true,user:member});
 }

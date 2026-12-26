@@ -4,9 +4,10 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { LineChart, Zap, Eye, BarChart3, TrendingUp, Shield } from "lucide-react"
 import type { Metadata } from "next"
+import { links } from "@/lib/market-data/public-reference"
 
 export const metadata: Metadata = {
-  title: "DeltaAlpha-TradePro | WHALEZ-AI",
+  title: "DeltaAlpha-Trade-Pro | WHALEZ-AI",
   description:
     "Public intelligence and analysis interface of the WHALEZ-AI ecosystem. Access market insights, signals visualization, and strategy analysis tools.",
 }
@@ -60,10 +61,10 @@ export default function DeltaAlphaPage() {
             <div className="max-w-3xl">
               <span className="text-sm text-accent font-medium tracking-wide uppercase">Public Interface</span>
               <h1 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground text-balance">
-                DeltaAlpha-TradePro
+                DeltaAlpha-Trade-Pro
               </h1>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed text-pretty">
-                The public-facing intelligence and analysis interface of the WHALEZ-AI ecosystem. DeltaAlpha-TradePro
+                The public-facing intelligence and analysis interface of the WHALEZ-AI ecosystem. DeltaAlpha-Trade-Pro
                 transforms complex market data into actionable insights through intuitive visualization and systematic
                 analysis tools.
               </p>
@@ -77,8 +78,7 @@ export default function DeltaAlphaPage() {
               What DeltaAlpha Provides
             </h2>
             <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed text-pretty">
-              A comprehensive suite of analytical tools designed for systematic market participants. All features are
-              built on the WHALEZ-AI intelligence infrastructure.
+              Planned analytical capabilities are product previews. The public research links are available; market quotes and signals are not.
             </p>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -96,6 +96,13 @@ export default function DeltaAlphaPage() {
           </div>
         </section>
 
+        <section className="py-16" aria-labelledby="reference-research">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="reference-research" className="text-2xl font-semibold">Economic reference research</h2>
+            <p className="mt-4 text-muted-foreground">Read independent source pages for currency references, yields, economic indicators and company or fund filings. Public quotes, price charts and trade signals are not available in this release.</p>
+            <ul className="mt-4 space-y-2">{links.map(link=><li key={link.href}><a className="underline" href={link.href} rel="noopener noreferrer">{link.title}</a></li>)}</ul>
+          </div>
+        </section>
         <section className="py-24 md:py-32">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
@@ -158,12 +165,12 @@ export default function DeltaAlphaPage() {
                 <div className="p-6 rounded-lg border border-border bg-card">
                   <h3 className="font-medium text-foreground">Beta Expectations</h3>
                   <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    During the beta phase, DeltaAlpha-TradePro users can expect:
+                    During the beta phase, DeltaAlpha-Trade-Pro users can expect:
                   </p>
                   <ul className="mt-4 space-y-2">
                     <li className="text-sm text-muted-foreground flex items-start gap-2">
                       <span className="text-primary mt-1.5">•</span>
-                      Access to core analysis dashboards and signal feeds
+                      Research links and clearly labeled product previews
                     </li>
                     <li className="text-sm text-muted-foreground flex items-start gap-2">
                       <span className="text-primary mt-1.5">•</span>
@@ -183,7 +190,7 @@ export default function DeltaAlphaPage() {
                 <div className="p-6 rounded-lg border border-border bg-card">
                   <h3 className="font-medium text-foreground">Important Note</h3>
                   <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    DeltaAlpha-TradePro does not execute trades or provide personalized financial advice. All signals
+                    DeltaAlpha-Trade-Pro does not execute trades or provide personalized financial advice. All signals
                     and analysis are informational outputs intended to support—not replace—independent decision-making.
                   </p>
                 </div>
