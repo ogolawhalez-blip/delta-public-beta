@@ -14,21 +14,21 @@ export function DeltaAlphaPreview() {
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed text-pretty">
               The public-facing intelligence and analysis interface of the WHALEZ-AI ecosystem. DeltaAlpha-TradePro
-              provides access to market insights, signals visualization, and strategy analysis tools.
+              provides source-linked research; numeric quotes, signal delivery and strategy execution remain unavailable.
             </p>
 
             <ul className="mt-8 space-y-4">
               <li className="flex items-start gap-3">
                 <LineChart className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-muted-foreground">Real-time market insights and data visualization</span>
+                <span className="text-sm text-muted-foreground">Official source links and research context</span>
               </li>
               <li className="flex items-start gap-3">
                 <Zap className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-muted-foreground">Signal processing and pattern recognition outputs</span>
+                <span className="text-sm text-muted-foreground">Signal delivery is not enabled</span>
               </li>
               <li className="flex items-start gap-3">
                 <Eye className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-muted-foreground">Strategy analysis and performance modeling</span>
+                <span className="text-sm text-muted-foreground">Strategy tools are proposed, not live</span>
               </li>
             </ul>
 

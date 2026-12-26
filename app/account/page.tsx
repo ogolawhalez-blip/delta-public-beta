@@ -1,28 +1,7 @@
-export default function AccountPage() {
-  return (
-    <div className="min-h-screen bg-black text-white px-6 py-10">
-      <h1 className="text-3xl font-semibold">Account</h1>
-
-      <div className="mt-6 rounded-xl border border-zinc-800 bg-zinc-950/60 p-5">
-        <p className="text-sm text-zinc-400">Profile</p>
-        <div className="mt-3 grid gap-2 text-sm">
-          <div className="flex justify-between">
-            <span className="text-zinc-400">Tier</span>
-            <span>R0</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-zinc-400">Verification</span>
-            <span>V0</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-zinc-400">Escrow Policy</span>
-            <span>Governed matrix</span>
-          </div>
-        </div>
-        <p className="mt-4 text-xs text-zinc-500">
-          Verification upgrades, risk-tier changes, and escrow ratio changes will be policy-bound and PRN-logged.
-        </p>
-      </div>
-    </div>
-  );
+import { SignOut } from "@/components/auth/sign-out";
+import { requireMember } from "@/lib/auth/require-member";
+export const dynamic="force-dynamic";
+export default async function AccountPage(){
+ const member=await requireMember("/account");
+ return <main className="min-h-screen bg-black text-white px-6 py-10"><h1 className="text-3xl font-semibold">Account</h1><section className="mt-6 rounded-xl border border-zinc-800 p-5"><p>Signed in as {member.email}</p><p>Risk classification: {member.risk_tier}</p><p>Verification: {member.verification_level}</p><p>Identity verified: {member.identity_verified?"Yes":"No"}</p><p>Portfolio, balances and activity are unavailable until their authoritative services are certified.</p></section><SignOut/></main>
 }

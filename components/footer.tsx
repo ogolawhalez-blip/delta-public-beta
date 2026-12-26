@@ -8,7 +8,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <span className="text-lg font-semibold tracking-tight text-foreground">WHALEZ-AI</span>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              AI-driven financial intelligence and quantitative systems in controlled public beta.
+              AI-driven financial intelligence, market analysis, communications, and controlled beta product previews.
             </p>
           </div>
 
@@ -25,11 +25,7 @@ export function Footer() {
                   DeltaAlpha-TradePro
                 </Link>
               </li>
-              <li>
-                <Link href="/whalezchain" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Settlement Ledger
-                </Link>
-              </li>
+
             </ul>
           </div>
 
@@ -37,8 +33,8 @@ export function Footer() {
             <h4 className="text-sm font-medium text-foreground mb-4">Access</h4>
             <ul className="space-y-3">
               <li>
-                <Link href="/beta-access" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Beta Access
+                <Link href="/beta-disclaimer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Beta scope
                 </Link>
               </li>
               <li>
@@ -49,6 +45,11 @@ export function Footer() {
               <li>
                 <Link href="/signup" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Sign up
+                </Link>
+              </li>
+              <li>
+                <Link href="/#communications" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Communications
                 </Link>
               </li>
             </ul>
@@ -93,7 +94,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-white/10">
           <p className="text-sm text-muted-foreground text-center">
-            © WHALEZ-AI. Public beta only. No live trading, custody, broker execution, settlement execution, or private authority.
+            © WHALEZ-AI. Public beta only. No live trading, custody, broker execution, or settlement.
           </p>
         </div>
       </div>

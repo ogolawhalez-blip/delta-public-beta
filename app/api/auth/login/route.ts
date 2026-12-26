@@ -1,30 +1,11 @@
-import { ok, err, demoMode, setAccessCookie } from "../_util";
-
-export async function POST(req: Request) {
-  const { email, password } = await req.json().catch(() => ({}));
-  if (!email || !password) return err("Missing email or password", 400);
-
-  if (demoMode()) {
-    setAccessCookie(`demo:${String(email).toLowerCase()}`);
-    return ok({
-      user_id: crypto.randomUUID(),
-      email: String(email).toLowerCase(),
-      risk_tier: "R0",
-      verification_level: "V0",
-      mode: "demo",
-    });
-  }
-
-  const api = process.env.NEXT_PUBLIC_API_URL;
-  if (!api) return err("NEXT_PUBLIC_API_URL not set", 500);
-
-  const res = await fetch(`${api}/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
-    credentials: "include",
-  });
-
-  const data = await res.json().catch(() => ({}));
-  return ok(data, res.status);
+import { authCall, publicOrigin } from "@/lib/auth/member-session";
+import { acceptTokens, failed, reply, unavailable } from "../_util";
+import {boundedCredentials} from "../_input";
+export async function POST(req:Request){
+ if(!publicOrigin(req))return reply({detail:"Invalid request origin."},403);
+ const input=await boundedCredentials(req);if(!input.body)return reply({detail:input.status===413?"Request too large.":input.status===415?"JSON body required.":"Invalid request body."},input.status);
+ const body=input.body;const email=typeof body?.email==="string"?body.email.trim().toLowerCase():"";const password=body?.password;
+ if(email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||typeof password!=="string"||password.length<1||password.length>1024)return reply({detail:"Valid credentials required."},400);
+ const result=await authCall("/auth/login",{email,password});if(result.status===401)return reply({detail:"Check your email and password."},401);if(result.status!==200)return failed(result.status);
+ const member=await acceptTokens(result.data,email);return member?reply({authenticated:true,user:member}):unavailable();
 }

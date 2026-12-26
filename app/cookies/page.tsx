@@ -17,7 +17,7 @@ export default function CookiesPage() {
         {
           title: "Analytics and performance",
           body: [
-            "The public beta may use analytics or performance tooling to understand reliability, route usage, errors, and user experience. This supports launch readiness and does not enable private authority.",
+            "The public beta may use analytics or performance tooling to understand reliability, route usage, errors, and user experience.",
           ],
         },
         {

@@ -1,117 +1,51 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
-import { ChevronDown, Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+import { useState, useEffect } from "react"
+import { Menu, X } from "lucide-react"
 
 const publicLinks = [
-  { href: "/about", label: "About" },
+  { href: "/#market-research", label: "Markets" },
   { href: "/#product-surface", label: "Products" },
-  { href: "/whalezchain", label: "Ledger" },
-  { href: "/beta-access", label: "Beta Access" },
+  { href: "/#communications", label: "Disclosures" },
 ]
-
 const accessLinks = [
-  { href: "/login", label: "Login" },
-  { href: "/signup", label: "Sign up" },
+  { href: "/login", label: "Sign in" },
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/beta-disclaimer", label: "Beta scope" },
 ]
+const linkStyle = "rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
-
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-background/70 backdrop-blur-2xl supports-[backdrop-filter]:bg-background/45">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
-            <span className="text-lg font-semibold tracking-tight text-foreground">DeltaAlpha-TradePro</span>
-          </Link>
-
-          <div className="hidden md:flex items-center gap-8">
-            {publicLinks.slice(0, 2).map((item) => (
-              <Link key={item.href} href={item.href} className="text-sm text-muted-foreground hover:text-foreground">
-                {item.label}
-              </Link>
-            ))}
-
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-                Infrastructure <ChevronDown className="w-3 h-3" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="glass-panel">
-                <DropdownMenuItem asChild>
-                  <Link href="/whalezchain">Settlement Ledger</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/dashboard">Dashboard</Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            <Link href="/beta-access">
-              <Button variant="outline" size="sm" className="w-fit bg-white/5 border-white/15 backdrop-blur-xl">
-                Request Access
-              </Button>
-            </Link>
-          </div>
-
-          <button
-            type="button"
-            aria-label="Toggle navigation menu"
-            aria-expanded={isOpen}
-            onClick={() => setIsOpen((value) => !value)}
-            className="md:hidden rounded-xl border border-white/10 bg-white/5 p-2 text-foreground backdrop-blur-xl"
-          >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+  useEffect(() => {
+    if (!isOpen) return
+    const closeOnEscape = (e: KeyboardEvent) => { if (e.key === "Escape") setIsOpen(false) }
+    window.addEventListener("keydown", closeOnEscape)
+    return () => window.removeEventListener("keydown", closeOnEscape)
+  }, [isOpen])
+  return <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-800 bg-[#080f1b]/95 backdrop-blur-xl">
+    <nav aria-label="Main navigation" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="flex h-16 items-center justify-between gap-3">
+        <Link href="/" onClick={() => setIsOpen(false)} className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300">
+          <img src="/brand/deltaalpha-whalez-icon-v1.png" alt="" width="34" height="34" className="h-[34px] w-[34px] shrink-0 rounded-lg border border-slate-700" />
+          <span className="block min-w-0 leading-tight">
+            <span className="block whitespace-nowrap text-sm font-semibold tracking-tight text-slate-50">DeltaAlpha-Trade-Pro</span>
+            <span className="block text-[9px] uppercase tracking-[0.17em] text-slate-400">Whalez-AI Ecosystem</span>
+          </span>
+        </Link>
+        <div className="hidden items-center gap-1 md:flex">{publicLinks.map((l) => <Link key={l.href} className={linkStyle} href={l.href}>{l.label}</Link>)}</div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Link href="/login" className={linkStyle + " hidden sm:inline-block"} onClick={() => setIsOpen(false)}>Sign in</Link>
+          <Link href="/beta-disclaimer" className={linkStyle + " hidden border border-slate-700 bg-slate-900 md:inline-block"}>Beta scope</Link>
+          <button aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isOpen} aria-controls="deltaalpha-mobile-nav" onClick={() => setIsOpen(!isOpen)} type="button" className="rounded-lg border border-slate-700 p-2 text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300 md:hidden">
+            {isOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
           </button>
         </div>
       </div>
-
-      {isOpen ? (
-        <div className="md:hidden border-t border-white/10 bg-background/90 px-4 py-5 backdrop-blur-2xl">
-          <div className="glass-panel rounded-2xl p-4 shadow-2xl">
-            <div className="grid gap-2">
-              <p className="px-3 text-xs uppercase tracking-[0.24em] text-primary">Public</p>
-              {publicLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="rounded-xl px-3 py-3 text-sm text-muted-foreground hover:bg-white/5 hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-5 grid gap-2 border-t border-white/10 pt-4">
-              <p className="px-3 text-xs uppercase tracking-[0.24em] text-primary">Access</p>
-              {accessLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="rounded-xl px-3 py-3 text-sm text-muted-foreground hover:bg-white/5 hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <p className="px-3 pt-2 text-xs leading-relaxed text-muted-foreground">
-                Private founder and internal routes are not exposed on the public deployment.
-              </p>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <div id="deltaalpha-mobile-nav" hidden={!isOpen} className="border-t border-slate-800 py-3 md:hidden">
+        {[...publicLinks, ...accessLinks].map((l) => <Link key={l.href} className={linkStyle + " block min-h-[42px]"} href={l.href} onClick={() => setIsOpen(false)}>{l.label}</Link>)}
+      </div>
     </nav>
-  )
+  </header>
 }

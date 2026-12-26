@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; object-src 'none'">
+<title>Evidence integrity | DeltaAlpha</title>
+<link rel="stylesheet" href="/evidence-check.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body><header><a href="/">DeltaAlpha-Trade-Pro</a><a href="/deltaalpha">Product overview</a></header>
+<main><p class="eyebrow">PUBLIC BETA · EVIDENCE INTEGRITY</p><h1>Has the evidence changed?</h1>
+<p class="lead">Compare a report, AI-generated output or work receipt against a SHA-256 digest received separately from a trusted source.</p>
+<section class="panel" aria-labelledby="verify-title"><h2 id="verify-title">Verify a file</h2>
+<p class="muted">Files are processed in this browser tab, not sent to a server. This page contains no tracking or chat scripts. Maximum 2 MiB. Use sample or non-sensitive material during beta.</p>
+<label for="file">Evidence file</label><input type="file" id="file">
+<p id="selected" class="muted">No file selected.</p>
+<label for="expected">Expected SHA-256 (64 hexadecimal characters)</label><input id="expected" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Paste the independently supplied digest">
+<div class="actions"><button id="verify" type="button">Verify integrity</button><button id="clear" class="secondary" type="button">Clear</button></div>
+<div class="result" id="result" role="status" aria-live="polite" hidden><strong id="verdict"></strong><p id="details"></p><p class="digest" id="actual"></p></div>
+</section><section class="panel" aria-labelledby="sample-title"><h2 id="sample-title">Try the sample</h2><p>Compare a sample evidence record with its published digest, then change one byte and compare again.</p>
+<pre id="sample"></pre><div class="actions"><button id="sample-original" type="button">Verify original</button><button id="sample-tampered" class="secondary" type="button">Verify altered sample</button></div></section>
+<section class="notice"><h2>What the result means</h2><p>A match proves that the supplied bytes match the expected digest. It does not prove who created the file, whether its claims are true, whether work was accepted, or whether any payment occurred. Verify provenance and approval separately.</p></section></main>
+<footer><a href="/beta-disclaimer">Beta scope</a> · No funds, accounts or financial actions.</footer><script type="module" src="/evidence-check-app.mjs"></script></body></html>

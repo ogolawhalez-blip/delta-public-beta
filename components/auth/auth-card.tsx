@@ -16,7 +16,7 @@ export function AuthCard(props: {
       <div className="relative z-10 flex min-h-[calc(100vh-180px)] items-center justify-center">
         <div className="glass-panel w-full max-w-md rounded-[2rem] p-6 shadow-2xl sm:p-8">
           <div className="mb-6 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.24em] text-primary backdrop-blur-xl">
-            Runplane access layer
+            DeltaAlpha-Trade-Pro
           </div>
 
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{props.title}</h1>
@@ -29,7 +29,7 @@ export function AuthCard(props: {
           ) : (
             <div className="mt-6 text-sm text-muted-foreground">
               <Link className="underline hover:text-zinc-200" href="/">
-                Back to public surface
+                Back to markets
               </Link>
             </div>
           )}
