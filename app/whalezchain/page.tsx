@@ -1,3 +1,2 @@
-import { Navigation } from "@/components/navigation";
-import { Footer } from "@/components/footer";
-export default function Page(){return <><Navigation/><main className="min-h-screen px-6 py-28 max-w-4xl mx-auto"><h1 className="text-3xl font-semibold">Settlement ledger</h1><p className="mt-6 text-muted-foreground leading-relaxed">Current network height, supply, circulation, balances and market prices are unavailable from the public gateway. PTN is native productive treasury capital, independently valued and not Bitcoin-backed or pegged. PRN is accepted work and compensation. WHZ is network utility and settlement bonds. No asset is offered for trading or transfer here.</p></main><Footer/></>}
+import { redirect } from "next/navigation"
+export default function Page() { redirect("/beta-disclaimer") }

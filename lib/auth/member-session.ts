@@ -19,7 +19,7 @@ export function safeSession(value:unknown, refresh=false): value is string {
 export function profile(value:unknown):Member|null {
   const parsed=Profile.safeParse(value);return parsed.success?parsed.data:null;
 }
-const methods = {"/auth/login":"POST","/auth/me":"GET","/auth/refresh":"POST","/auth/logout":"POST"} as const;
+const methods = {"/auth/signup":"POST","/auth/verify-email":"POST","/auth/resend-verification":"POST","/auth/login":"POST","/auth/me":"GET","/auth/refresh":"POST","/auth/logout":"POST"} as const;
 type Path=keyof typeof methods;
 function config() {
   const origin=process.env.DELTA_AUTH_PRIVATE_ORIGIN;
@@ -37,9 +37,9 @@ export async function authCall(path:Path,body?:unknown,access?:string):Promise<{
     const headers=new Headers({"Accept":"application/json","CF-Access-Client-Id":c.id,"CF-Access-Client-Secret":c.secret});
     if(access){if(!safeSession(access))return{status:401,data:null}; headers.set("Authorization","Bearer "+access);}
     if(body!==undefined)headers.set("Content-Type","application/json");
-    const r=await fetch(c.origin+path,{method:methods[path],headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",redirect:"error",signal:AbortSignal.timeout(5000)});
+    const r=await fetch(c.origin+path,{method:methods[path],headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",redirect:"error",signal:AbortSignal.timeout(path==="/auth/signup" || path==="/auth/resend-verification" ? 15000 : 5000)});
     if(r.headers.has("cf-mitigated") || r.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")return{status:502,data:null};
-    if(!r.ok)return{status:[401,403,429].includes(r.status)?r.status:503,data:null};
+    if(!r.ok)return{status:[400,401,403,409,429].includes(r.status)?r.status:503,data:null};
     if(!r.body)return{status:502,data:null};
     const reader=r.body.getReader(); const decoder=new TextDecoder("utf-8",{fatal:true});let text="",size=0;while(true){const x=await reader.read();if(x.done)break;size+=x.value.length;if(size>16384){await reader.cancel();return{status:502,data:null};}text+=decoder.decode(x.value,{stream:true});}text+=decoder.decode();
     return{status:r.status,data:JSON.parse(text)};

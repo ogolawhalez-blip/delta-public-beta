@@ -17,14 +17,14 @@ export default function PrivacyPage() {
         {
           title: "Use of information",
           body: [
-            "Information may be used to operate the beta, review access requests, improve reliability, investigate misuse, protect public/private boundaries, and prepare future account functionality.",
+            "Information may be used to operate the beta, review access requests, improve reliability, investigate misuse, protect accounts and deliver verification messages.",
             "The public beta should not be used to submit secrets, private keys, seed phrases, regulated financial records, or sensitive identity documents unless a dedicated verified onboarding flow is provided.",
           ],
         },
         {
-          title: "Private surfaces",
+          title: "Account safety",
           body: [
-            "Founder, internal, and protected control surfaces are not public services. Public site visitors should not expect access to private operational systems from this domain.",
+            "Keep your password and verification codes confidential. Enter codes only on the verification page.",
           ],
         },
       ]}

@@ -1,209 +1,58 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowLeft, ArrowRight, BarChart3, Globe2, ShieldCheck } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
-import { LineChart, Zap, Eye, BarChart3, TrendingUp, Shield } from "lucide-react"
-import type { Metadata } from "next"
-import { links } from "@/lib/market-data/public-reference"
+import s from "../storefront.module.css"
 
 export const metadata: Metadata = {
-  title: "DeltaAlpha-Trade-Pro | WHALEZ-AI",
-  description:
-    "Public intelligence and analysis interface of the WHALEZ-AI ecosystem. Access market insights, signals visualization, and strategy analysis tools.",
+  title: "Platform & products | DeltaAlpha-Trade-Pro",
+  description: "See what DeltaAlpha offers in the public beta and what is still being developed.",
 }
 
-const features = [
-  {
-    icon: LineChart,
-    title: "Market Insights Dashboard",
-    description:
-      "Comprehensive visualization of market conditions, trends, and key metrics across multiple asset classes and timeframes.",
-  },
-  {
-    icon: Zap,
-    title: "Signal Processing",
-    description:
-      "AI-generated signals based on quantitative analysis, pattern recognition, and multi-factor modeling—delivered with context and confidence indicators.",
-  },
-  {
-    icon: Eye,
-    title: "Strategy Analysis",
-    description:
-      "Tools for evaluating and backtesting systematic strategies, understanding risk-reward profiles, and optimizing approach parameters.",
-  },
-  {
-    icon: BarChart3,
-    title: "Performance Analytics",
-    description:
-      "Detailed breakdowns of strategy performance, drawdown analysis, and comparative benchmarking against relevant indices.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Trend Detection",
-    description:
-      "Advanced algorithms for identifying emerging trends, momentum shifts, and structural market changes before they become obvious.",
-  },
-  {
-    icon: Shield,
-    title: "Risk Assessment",
-    description:
-      "Quantitative risk metrics, correlation analysis, and exposure monitoring to support informed position management.",
-  },
-]
-
-export default function DeltaAlphaPage() {
-  return (
-    <>
-      <Navigation />
-      <main className="pt-16">
-        <section className="py-24 md:py-32">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <span className="text-sm text-accent font-medium tracking-wide uppercase">Public Interface</span>
-              <h1 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground text-balance">
-                DeltaAlpha-Trade-Pro
-              </h1>
-              <p className="mt-6 text-lg text-muted-foreground leading-relaxed text-pretty">
-                The public-facing intelligence and analysis interface of the WHALEZ-AI ecosystem. DeltaAlpha-Trade-Pro
-                transforms complex market data into actionable insights through intuitive visualization and systematic
-                analysis tools.
-              </p>
-            </div>
+export default function ProductPage() {
+  return <>
+    <Navigation />
+    <main className={s.main}>
+      <section className={s.hero}>
+        <div className={s.wrap}>
+          <Link href="/" className={s.secondary}><ArrowLeft size={16} aria-hidden="true" /> Back to DeltaAlpha</Link>
+          <p className={s.kicker} style={{marginTop:24}}>PLATFORM &amp; PRODUCTS</p>
+          <h1>Research, risk, and<br /><span>product previews.</span></h1>
+          <p className={s.lead}>See what you can use today, what’s a preview, and what isn’t available for real-money activity.</p>
+        </div>
+      </section>
+      <div className={s.wrap}>
+        <section className={s.section} aria-labelledby="availability">
+          <div className={s.intro}><p className={s.kicker}>AVAILABILITY</p><h2 id="availability">Know what you’re using</h2></div>
+          <div className={s.cards}>
+            <article className={s.card}>
+              <div className={s.cardTop}><Globe2 size={23} aria-hidden="true" /><span>Public research</span></div>
+              <h3>Market brief</h3>
+              <p>Read attributed headlines across crypto, forex, NGN and the global economy. Open the original publisher for the full story. These are news items, not prices or trade signals.</p>
+              <Link href="/#market-research">Open public market brief <ArrowRight size={16} aria-hidden="true" /></Link>
+            </article>
+            <article className={s.card}>
+              <div className={s.cardTop}><BarChart3 size={23} aria-hidden="true" /><span>Product preview</span></div>
+              <h3>Portfolio &amp; strategy modeling</h3>
+              <p>The platform is designed to help users compare allocations, assess concentration and explore scenarios. Models and simulations do not represent real positions or guaranteed outcomes.</p>
+              <Link href="/beta-disclaimer">Read the beta scope <ArrowRight size={16} aria-hidden="true" /></Link>
+            </article>
+            <article className={s.card}>
+              <div className={s.cardTop}><ShieldCheck size={23} aria-hidden="true" /><span>In development</span></div>
+              <h3>Escrow &amp; settlement</h3>
+              <p>The design separates agreement milestones, permission to release funds, and evidence that a transfer completed. The public beta doesn’t create or execute any of those transfers.</p>
+              <Link href="/risk-disclosure">Read risk disclosures <ArrowRight size={16} aria-hidden="true" /></Link>
+            </article>
           </div>
         </section>
-
-        <section className="py-16 bg-card">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              What DeltaAlpha Provides
-            </h2>
-            <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed text-pretty">
-              Planned analytical capabilities are product previews. The public research links are available; market quotes and signals are not.
-            </p>
-
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((feature) => (
-                <div
-                  key={feature.title}
-                  className="p-6 rounded-lg border border-border bg-background hover:border-primary/30 transition-colors"
-                >
-                  <feature.icon className="w-8 h-8 text-primary mb-4" />
-                  <h3 className="text-base font-medium text-foreground">{feature.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+        <section className={s.trust} aria-labelledby="evidence-check"><div><h2 id="evidence-check">Evidence integrity checker</h2><p>Verify exact file bytes against a digest. Local processing, no account or payment.</p></div><div className={s.supportLinks}><a className={s.primary} href="/evidence-check.html">Open evidence checker <ArrowRight size={17} aria-hidden="true" /></a></div></section>
+        <section className={s.trust} aria-labelledby="existing-account">
+          <div><h2 id="existing-account">Already have access?</h2><p>Sign in through the existing account portal.</p></div>
+          <div className={s.supportLinks}><Link className={s.primary} href="/login">Sign in <ArrowRight size={17} aria-hidden="true" /></Link></div>
         </section>
-
-        <section className="py-16" aria-labelledby="reference-research">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 id="reference-research" className="text-2xl font-semibold">Economic reference research</h2>
-            <p className="mt-4 text-muted-foreground">Read independent source pages for currency references, yields, economic indicators and company or fund filings. Public quotes, price charts and trade signals are not available in this release.</p>
-            <ul className="mt-4 space-y-2">{links.map(link=><li key={link.href}><a className="underline" href={link.href} rel="noopener noreferrer">{link.title}</a></li>)}</ul>
-          </div>
-        </section>
-        <section className="py-24 md:py-32">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-                  How Intelligence Is Processed
-                </h2>
-                <div className="mt-8 space-y-6">
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-secondary border border-border flex items-center justify-center text-sm font-medium text-foreground">
-                      1
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-foreground">Data Ingestion</h3>
-                      <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                        Market data from multiple sources is collected, validated, and normalized for consistent
-                        analysis.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-secondary border border-border flex items-center justify-center text-sm font-medium text-foreground">
-                      2
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-foreground">AI Processing</h3>
-                      <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                        Intelligence agents analyze data using quantitative models, machine learning, and pattern
-                        recognition algorithms.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-secondary border border-border flex items-center justify-center text-sm font-medium text-foreground">
-                      3
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-foreground">Signal Generation</h3>
-                      <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                        Insights are synthesized into actionable signals with confidence levels and contextual
-                        information.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-secondary border border-border flex items-center justify-center text-sm font-medium text-foreground">
-                      4
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-foreground">User Delivery</h3>
-                      <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                        Processed intelligence is presented through intuitive dashboards and visualization tools.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <div className="p-6 rounded-lg border border-border bg-card">
-                  <h3 className="font-medium text-foreground">Beta Expectations</h3>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    During the beta phase, DeltaAlpha-Trade-Pro users can expect:
-                  </p>
-                  <ul className="mt-4 space-y-2">
-                    <li className="text-sm text-muted-foreground flex items-start gap-2">
-                      <span className="text-primary mt-1.5">•</span>
-                      Research links and clearly labeled product previews
-                    </li>
-                    <li className="text-sm text-muted-foreground flex items-start gap-2">
-                      <span className="text-primary mt-1.5">•</span>
-                      Regular feature updates and improvements
-                    </li>
-                    <li className="text-sm text-muted-foreground flex items-start gap-2">
-                      <span className="text-primary mt-1.5">•</span>
-                      Opportunity to provide feedback on functionality
-                    </li>
-                    <li className="text-sm text-muted-foreground flex items-start gap-2">
-                      <span className="text-primary mt-1.5">•</span>
-                      Early access to new features as they become available
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="p-6 rounded-lg border border-border bg-card">
-                  <h3 className="font-medium text-foreground">Important Note</h3>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    DeltaAlpha-Trade-Pro does not execute trades or provide personalized financial advice. All signals
-                    and analysis are informational outputs intended to support—not replace—independent decision-making.
-                  </p>
-                </div>
-
-                <Button className="w-full min-h-[44px]" asChild>
-                  <Link href="/beta-access">Request Beta Access</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
-  )
+      </div>
+    </main>
+    <Footer />
+  </>
 }

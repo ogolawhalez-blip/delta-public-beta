@@ -17,7 +17,7 @@ export default function TermsPage() {
         {
           title: "No live execution",
           body: [
-            "The public beta does not execute live trades, does not custody funds, does not connect to a regulated broker for execution, and does not activate WHZ settlement authority.",
+            "The public beta does not execute live trades, does not custody funds and does not connect to a regulated broker for execution.",
             "Any dashboard, signal, coach, wallet, banking, escrow, or settlement surface shown during beta is informational or illustrative unless separately activated through an approved and compliant production process.",
           ],
         },
